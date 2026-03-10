@@ -1,0 +1,30 @@
+{
+    "name": "sillytavern-background-generation-queue",
+    "version": "0.1.0",
+    "description": "Server plugin plus UI extension for resumable background generation in SillyTavern.",
+    "homepage": "https://github.com/ColorSource/SillyTavern-BackgroundGenerationQueue#readme",
+    "license": "AGPL-3.0-or-later",
+    "private": false,
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/ColorSource/SillyTavern-BackgroundGenerationQueue.git"
+    },
+    "bugs": {
+        "url": "https://github.com/ColorSource/SillyTavern-BackgroundGenerationQueue/issues"
+    },
+    "engines": {
+        "node": ">=18"
+    },
+    "keywords": [
+        "sillytavern",
+        "plugin",
+        "extension",
+        "background-generation",
+        "queue"
+    ],
+    "scripts": {
+        "check": "node --check ./server-plugin/index.js && node --check ./extension/index.js && node --check ./scripts/install.mjs && node --check ./scripts/uninstall.mjs",
+        "install:st": "node ./scripts/install.mjs",
+        "uninstall:st": "node ./scripts/uninstall.mjs"
+    }
+}

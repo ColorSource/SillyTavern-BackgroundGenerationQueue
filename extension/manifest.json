@@ -1,0 +1,10 @@
+{
+    "display_name": "Background Generation Queue",
+    "loading_order": 10,
+    "js": "index.js",
+    "author": "OpenCode",
+    "version": "0.1.0",
+    "homePage": "https://docs.sillytavern.app/for-contributors/server-plugins/",
+    "auto_update": false,
+    "minimum_client_version": "1.16.0"
+}
