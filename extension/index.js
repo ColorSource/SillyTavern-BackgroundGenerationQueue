@@ -1,4 +1,4 @@
-import { getStreamingReply } from '../../../openai.js';
+import { getStreamingReply } from '../../../../openai.js';
 
 const MODULE_NAME = 'background_generation_queue';
 const STORAGE_KEY = 'background_generation_queue.pending_job';

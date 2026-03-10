@@ -23,7 +23,7 @@
         "queue"
     ],
     "scripts": {
-        "check": "node --check ./server-plugin/index.js && node --check ./extension/index.js && node --check ./scripts/install.mjs && node --check ./scripts/uninstall.mjs",
+        "check": "node --check ./index.js && node --check ./server-plugin/index.js && node --check ./extension/index.js && node --check ./scripts/install.mjs && node --check ./scripts/uninstall.mjs",
         "install:st": "node ./scripts/install.mjs",
         "uninstall:st": "node ./scripts/uninstall.mjs"
     }

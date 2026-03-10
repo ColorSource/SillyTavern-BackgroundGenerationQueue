@@ -31,6 +31,8 @@ GitHub: `https://github.com/ColorSource/SillyTavern-BackgroundGenerationQueue`
 
 ## Install
 
+### Full install
+
 1. Clone or unpack this repository.
 2. Run:
 
@@ -42,6 +44,21 @@ node scripts/install.mjs --st "/path/to/SillyTavern"
 4. Restart SillyTavern.
 5. In SillyTavern, open Extensions and enable `Background Generation Queue`.
 
+### Install from SillyTavern's extension importer
+
+You can now import this repository URL directly as a third-party extension because the repository root includes a valid `manifest.json`.
+
+Repository URL:
+
+```text
+https://github.com/ColorSource/SillyTavern-BackgroundGenerationQueue
+```
+
+Important: that importer only installs the UI extension part. You still need the server plugin for background generation to actually work. After importing the extension, either:
+
+- run `node scripts/install.mjs --st "/path/to/SillyTavern"`, or
+- manually copy `server-plugin/` to `plugins/background-generation-queue/`
+
 ## Uninstall
 
 ```bash
@@ -51,7 +68,7 @@ node scripts/uninstall.mjs --st "/path/to/SillyTavern"
 ## Manual install
 
 - Copy `server-plugin/` to `plugins/background-generation-queue/` inside SillyTavern
-- Copy `extension/` to `public/scripts/extensions/third-party/background-generation-queue/` inside SillyTavern
+- Copy `manifest.json`, `index.js`, and `extension/` to `public/scripts/extensions/third-party/background-generation-queue/` inside SillyTavern
 
 ## Slash command
 

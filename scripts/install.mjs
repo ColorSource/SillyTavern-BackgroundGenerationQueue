@@ -59,6 +59,11 @@ async function copyFresh(source, destination) {
     await fs.cp(source, destination, { recursive: true });
 }
 
+async function copyFile(source, destination) {
+    await fs.mkdir(path.dirname(destination), { recursive: true });
+    await fs.copyFile(source, destination);
+}
+
 async function main() {
     const { stPath } = parseArgs(process.argv);
 
@@ -70,12 +75,14 @@ async function main() {
     await validateSillyTavernRoot(resolvedStPath);
 
     const pluginSource = path.join(repoRoot, 'server-plugin');
-    const extensionSource = path.join(repoRoot, 'extension');
     const pluginDestination = path.join(resolvedStPath, 'plugins', pluginName);
     const extensionDestination = path.join(resolvedStPath, 'public', 'scripts', 'extensions', 'third-party', pluginName);
 
     await copyFresh(pluginSource, pluginDestination);
-    await copyFresh(extensionSource, extensionDestination);
+    await fs.rm(extensionDestination, { recursive: true, force: true });
+    await copyFile(path.join(repoRoot, 'manifest.json'), path.join(extensionDestination, 'manifest.json'));
+    await copyFile(path.join(repoRoot, 'index.js'), path.join(extensionDestination, 'index.js'));
+    await copyFresh(path.join(repoRoot, 'extension'), path.join(extensionDestination, 'extension'));
 
     console.log(`Installed server plugin to: ${pluginDestination}`);
     console.log(`Installed UI extension to: ${extensionDestination}`);
